@@ -1,23 +1,23 @@
 /* ============ THEME TOKENS: change the whole look here ============ */
 :root {
-  --bg: #0a0a0b;
-  --surface: #121214;
-  --surface-2: #18181b;
-  --line: rgba(255, 255, 255, 0.08);
-  --text: #f4f4f2;
-  --muted: #8e8e98;
-  --accent: #c6ff3d; /* try #FF5A1F (orange) or #7AD7FF (ice blue) */
-  --accent-ink: #0a0a0b;
+  --bg: #101820;
+  --surface: #18232d;
+  --surface-2: #22313d;
+  --line: rgba(226, 241, 249, 0.1);
+  --text: #edf4f7;
+  --muted: #a4b3bd;
+  --accent: #83c8e8;
+  --accent-ink: #10202a;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 :root[data-theme='light'] {
-  --bg: #f6f5f1;
-  --surface: #ffffff;
-  --surface-2: #efeee9;
-  --line: rgba(0, 0, 0, 0.1);
-  --text: #111113;
-  --muted: #62626b;
-  --accent: #4b7a00;
+  --bg: #eff4f6;
+  --surface: #fbfdfe;
+  --surface-2: #e4edf1;
+  --line: rgba(27, 49, 62, 0.12);
+  --text: #1c2a33;
+  --muted: #586a75;
+  --accent: #24658b;
   --accent-ink: #ffffff;
 }
 
@@ -52,6 +52,7 @@ body::before {
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); transform-origin: 0 50%; z-index: 200; }
 .cursor { position: fixed; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); pointer-events: none; z-index: 300; transform: translate(-50%, -50%); transition: width 0.35s var(--ease), height 0.35s var(--ease), opacity 0.3s; }
 .cursor.big { width: 46px; height: 46px; opacity: 0.35; }
+@media (hover: hover) and (pointer: fine) { body, body * { cursor: none !important; } }
 @media (hover: none) { .cursor { display: none; } }
 
 /* ============ NAV ============ */

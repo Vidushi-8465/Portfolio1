@@ -7,7 +7,7 @@ export default function About() {
       <div className="wrap about-grid">
         <div>
           <Reveal as="p" className="mono">01 / About</Reveal>
-          <Reveal as="h2">Engineer first, <span className="serif">designer</span> at heart.</Reveal>
+          <Reveal as="h2">I like solving the hard parts, <span className="serif">then making them useful.</span></Reveal>
           <Reveal as="p" className="about-text" delay={0.1}>
             {profile.about} <em>{profile.aboutMuted}</em>
           </Reveal>

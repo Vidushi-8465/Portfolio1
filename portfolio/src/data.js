@@ -3,12 +3,12 @@
 export const profile = {
   name: 'Vidushi Bhardwaj',
   location: 'Computer Engineering · FCRIT · Navi Mumbai, India',
-  headline: ['I', 'build', 'AI', 'systems', 'that', '*actually*', 'ship.'], // *word* = serif accent
-  lead: 'AI-enabled GIS, geospatial search, DevSecOps, and machine-learning applications—built end to end.',
+  headline: ['Vidushi', 'Bhardwaj'],
+  lead: "I'm a Computer Engineering student who builds LLM-powered apps from first prototype to production. My work spans RAG pipelines, agentic workflows, and the CI/CD that keeps them reliable.",
   status: 'Graduating June 2027',
   about:
-    "I'm a Computer Engineering student at FCRIT with hands-on experience building AI-enabled GIS services, secure CI/CD infrastructure, geospatial search, and ML-backed applications.",
-  aboutMuted: 'I work across Python, PostGIS, Elasticsearch, cloud infrastructure, and React Native.',
+    "I'm a Computer Engineering student who enjoys turning tricky technical problems into tools people can actually use. So far, that has meant building GIS services, search systems, and safer ways to ship software.",
+  aboutMuted: 'Most days, you’ll find me working with Python, PostGIS, Elasticsearch, or React Native.',
   email: 'vidushibhardwaj.217051@gmail.com',
   phone: '+91 9004114709',
   resume: 'resume.pdf', // put the file in /public
@@ -25,9 +25,9 @@ export const marquee = ['FastMCP', 'PostGIS', 'Geospatial Search', 'Machine Lear
 
 export const stats = [
   { value: '8.52', label: 'CGPA' },
-  { value: '20+', label: 'MCP tools built' },
-  { value: '70%', label: 'less manual provisioning' },
-  { value: 'Top 5', label: 'of 546 SAMVED teams' },
+  { value: '20+', label: 'tools for network and GIS data' },
+  { value: '70%', label: 'less time spent on manual setup' },
+  { value: 'Top 5', label: 'at SAMVED, among 546 teams' },
 ];
 
 export const skills = [
@@ -46,9 +46,9 @@ export const experience = [
     project: 'MCP Server for Network Engineering & GIS Data',
     technologies: ['Python', 'FastMCP', 'PostgreSQL / PostGIS', 'IIS'],
     highlights: [
-      'Built a FastMCP server with 20+ tools, letting AI agents query network and GIS data through controlled business logic instead of direct database access.',
-      'Wrote PostGIS distance, proximity, and cross-table search queries over large India and US geospatial datasets.',
-      'Deployed the service on Windows Server behind an IIS reverse proxy with TLS, managed by NSSM.',
+      'Built 20+ FastMCP tools so AI agents could look up network and GIS data without connecting directly to the database.',
+      'Wrote PostGIS queries for distance, nearby locations, and searches across large datasets in India and the US.',
+      'Deployed the service on Windows Server, with IIS handling the secure connection and NSSM keeping it running.',
     ],
   },
   {
@@ -58,9 +58,9 @@ export const experience = [
     project: 'Secure DevSecOps Storage System',
     technologies: ['Proxmox VE', 'Gitea', 'Jenkins', 'Nexus', 'SonarQube', 'Docker'],
     highlights: [
-      'Built a four-node private cloud on Proxmox VE with a three-tier Gitea, Jenkins, and Nexus CI/CD pipeline, cutting manual provisioning time by 70%.',
-      'Added SonarQube quality gates, security scanning, and a VPN gateway to isolate development and production.',
-      'Configured GlusterFS replication and PostgreSQL to improve storage availability.',
+      'Set up a four-node Proxmox private cloud and connected Gitea, Jenkins, and Nexus into a CI/CD pipeline, reducing manual setup time by 70%.',
+      'Added SonarQube checks and security scanning, and used a VPN gateway to keep development and production separate.',
+      'Configured GlusterFS replication and PostgreSQL to make project storage more resilient.',
     ],
   },
 ];
@@ -68,45 +68,45 @@ export const experience = [
 export const projects = [
   {
     title: 'Jio Network Engineering & GIS MCP Server',
-    short: 'AI-accessible network and geospatial tools for controlled GIS data querying.',
+    short: 'A set of tools for exploring network and map data without giving an AI direct database access.',
     tags: ['Python', 'FastMCP', 'PostGIS', 'IIS', 'NSSM'],
-    built: 'Built a FastMCP server with 20+ tools that let AI agents access network engineering and GIS data through controlled business logic instead of direct database access. Implemented PostgreSQL/PostGIS distance, proximity, cross-table search, and geospatial workflows over large India and US datasets, then deployed the service on Windows Server behind an IIS reverse proxy with TLS.',
+    built: 'I built more than 20 FastMCP tools for common network and GIS lookups, including nearby-location and cross-table searches over large India and US datasets. The tools sit between AI agents and the database, so queries go through defined business logic. I also deployed the service on Windows Server behind IIS with TLS.',
     links: [
       { label: 'GitHub', url: 'https://github.com/Vidushi-8465/MCP-SERVER' },
     ],
   },
   {
     title: 'IISER Mohali Secure DevSecOps Storage System',
-    short: 'Private-cloud CI/CD and secure storage infrastructure for research workflows.',
+    short: 'A private cloud and build pipeline that made research projects easier to deploy and maintain.',
     tags: ['Proxmox VE', 'Gitea', 'Jenkins', 'Nexus', 'SonarQube', 'Docker'],
-    built: 'Built a four-node private cloud on Proxmox VE with Gitea, Jenkins, and Nexus as a three-tier CI/CD pipeline, reducing manual provisioning time by 70%. Added SonarQube quality gates and security scanning, isolated environments behind a VPN gateway, and configured GlusterFS replication and PostgreSQL for storage availability.',
+    built: 'I set up a four-node Proxmox cloud and brought Gitea, Jenkins, and Nexus together into a CI/CD pipeline. That cut manual provisioning time by 70%. I also added SonarQube checks, security scanning, a VPN gateway to separate environments, and replicated storage with GlusterFS.',
     links: [
       { label: 'GitHub', url: 'https://github.com/Vidushi-8465/DevSecOps' },
     ],
   },
   {
     title: 'Indian Address Geocoding & Search Engine',
-    short: 'Config-driven ETL and confidence-ranked search for Indian address datasets.',
+    short: 'A search pipeline that cleans up Indian address data and ranks likely matches.',
     tags: ['Python', 'Elasticsearch', 'FastAPI', 'XGBoost'],
-    built: 'Built an end-to-end ingestion, preprocessing, indexing, search, and ranking pipeline that standardizes Indian address CSVs into a quality-scored schema. Added config-driven ETL with fuzzy column aliases and automatic header detection, query understanding with 15+ Elasticsearch search strategies, and confidence-ranked matching using BM25 and entity-fit scoring (with optional XGBoost). Exposed it through FastAPI and a CLI, with pytest coverage.',
+    built: 'I made a pipeline that takes address CSVs from messy headers through to searchable, standardized records. It handles different column names, tries more than 15 Elasticsearch search strategies, and ranks matches using BM25 and entity-fit scores, with optional XGBoost. You can use it through a FastAPI service or the command line.',
     links: [
       { label: 'GitHub', url: 'https://github.com/Vidushi-8465/Indian_Add_parser' },
     ],
   },
   {
     title: 'Prior Art Searching & Report Generation System',
-    short: 'Automated patent novelty scoring and reporting for prior-art searches.',
+    short: 'A tool for comparing patent documents and making prior-art research less manual.',
     tags: ['Python', 'Sentence-BERT', 'TF-IDF', 'Matplotlib'],
-    built: 'Automated patent novelty scoring with Sentence-BERT and cosine similarity, replacing manual keyword-based prior-art search. Built a seven-module Python pipeline for PDF extraction, TF-IDF keyword generation, summarization, and ranking, with similarity matrices and Matplotlib/Seaborn dashboards.',
+    built: 'I built a seven-part Python workflow to extract text from patent PDFs, find useful keywords, create summaries, and rank related documents. Sentence-BERT and cosine similarity help compare the patents, while charts make the results easier to scan.',
     links: [
       { label: 'GitHub', url: 'https://github.com/Vidushi-8465/Prior-Art' },
     ],
   },
   {
     title: 'SMC LiveMonitor — Real-Time IoT Safety Monitoring',
-    short: 'IoT and ML safety monitoring for 200+ municipal sewer workers.',
+    short: 'A wearable and mobile app that helps monitor safety risks for municipal sewer workers.',
     tags: ['React Native', 'Expo', 'IoT', 'Machine Learning', 'Python'],
-    built: 'Built a LoRa wearable data stream and React Native app for methane, CO, H2S, heart rate, and fall detection for 200+ sewer workers. Added an ML gas-risk predictor, three-tier alert escalation, and the SAMVED AI safety advisor for live briefings. Also built a dashboard using models trained on years of historical data to predict sewer lines most likely to flood next.',
+    built: 'I worked on the wearable data flow and React Native app, which track methane, CO, H2S, heart rate, and falls for more than 200 workers. The project also includes a gas-risk predictor, escalating alerts, and a dashboard that uses historical data to flag sewer lines at risk of flooding.',
     links: [
       { label: 'GitHub', url: 'https://github.com/Vidushi-8465/SMC-Livemonitor-IOTians-' },
     ],
@@ -114,11 +114,11 @@ export const projects = [
 ];
 
 export const education = [
-  { years: 'September 2023 — June 2027', title: 'Bachelor of Engineering in Computer Engineering', text: 'Fr. C. Rodrigues Institute of Technology (FCRIT) · Navi Mumbai · CGPA 8.52' },
+  { years: 'September 2023 — June 2027', title: 'Bachelor of Engineering in Computer Engineering', text: 'Fr. C. Rodrigues Institute of Technology (FCRIT) · Navi Mumbai · CGPA: 8.52' },
 ];
 
 export const credentials = [
   { type: 'Certification', title: 'OCI 2025 Generative AI Professional', issuer: 'Oracle Cloud Infrastructure' },
   { type: 'Certification', title: 'Fundamentals of Machine Learning', issuer: 'NVIDIA' },
-  { type: 'Achievement', title: 'Top 5 of 546 teams · INR 50,000 consolation prize', issuer: 'SAMVED Hackathon · Solapur Municipal Corporation · 2026' },
+  { type: 'Achievement', title: 'Top 5 out of 546 teams', issuer: 'SAMVED Hackathon · Solapur Municipal Corporation · 2026 · INR 50,000 consolation prize' },
 ];

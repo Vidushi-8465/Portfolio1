@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { profile, socials } from '../data.js';
 import Reveal from './Reveal.jsx';
 
-// Create a free form at formspree.io and put its ID in .env as VITE_FORMSPREE_ID
+// Set this in portfolio/.env locally and as a GitHub Actions secret when deploying.
 const FORM_ID = import.meta.env.VITE_FORMSPREE_ID;
 
 export default function Contact() {
@@ -12,21 +12,33 @@ export default function Contact() {
     e.preventDefault();
     const form = e.currentTarget;
     if (!FORM_ID) {
-      setMsg('Form not configured yet. Please email me directly.');
+      setMsg('Form is not connected yet. Add VITE_FORMSPREE_ID to portfolio/.env, then restart the dev server.');
       return;
     }
-    setMsg('Sending…');
+    setMsg('Sending...');
     try {
       const res = await fetch(`https://formspree.io/f/${FORM_ID}`, {
         method: 'POST',
         body: new FormData(form),
         headers: { Accept: 'application/json' },
       });
-      if (!res.ok) throw new Error();
-      setMsg("Thanks! I'll get back to you soon.");
+      const result = res.headers.get('content-type')?.includes('application/json')
+        ? await res.json()
+        : null;
+      if (!res.ok) {
+        const details = Array.isArray(result?.errors)
+          ? result.errors.map((error) => error.message).join(' ')
+          : '';
+        throw new Error(details || `Formspree returned an error (${res.status}). Check the form ID and settings.`);
+      }
+      setMsg("Thanks, your message is on its way. I'll get back to you soon.");
       form.reset();
-    } catch {
-      setMsg('Something went wrong. Please email me directly.');
+    } catch (error) {
+      setMsg(error instanceof TypeError
+        ? "Couldn't connect to Formspree. Check your connection and try again."
+        : error instanceof Error
+          ? error.message
+          : 'Something went wrong. Please email me directly.');
     }
   };
 
@@ -36,7 +48,7 @@ export default function Contact() {
         <div>
           <Reveal as="p" className="mono">06 / Contact</Reveal>
           <Reveal as="h2">Let's <span className="serif">talk.</span></Reveal>
-          <Reveal as="p" className="muted-p">Internships, collaborations or just a hello.</Reveal>
+          <Reveal as="p" className="muted-p">Have a project in mind, want to work together, or just want to say hi? Drop me a note.</Reveal>
           <Reveal as="a" className="big-mail" href={`mailto:${profile.email}`}>{profile.email}</Reveal>
           <Reveal as="a" className="big-mail phone-link" href={`tel:${profile.phone.replaceAll(' ', '')}`}>{profile.phone}</Reveal>
           <Reveal className="socials">
