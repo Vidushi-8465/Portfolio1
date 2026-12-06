@@ -1,0 +1,12 @@
+{
+  "name": "vidushi-portfolio-workspace",
+  "private": true,
+  "workspaces": [
+    "portfolio"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=vidushi-portfolio --",
+    "build": "npm run build --workspace=vidushi-portfolio",
+    "preview": "npm run preview --workspace=vidushi-portfolio --"
+  }
+}
